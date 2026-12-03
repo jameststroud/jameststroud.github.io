@@ -78,6 +78,9 @@ layout: base.njk
       {%- if mediaTopics %}
       <p class="media-contact__topics">Available to comment on {{ mediaTopics | safe }}.</p>
       {%- endif %}
+      {%- if mediaPressKit %}
+      <p class="media-contact__more">{{ mediaPressKit | safe }}</p>
+      {%- endif %}
       {%- set po = site.pressOffice %}
       {%- if po and po.name %}
       <p class="media-contact__office">
