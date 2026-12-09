@@ -378,10 +378,12 @@
     }
     var pts = stats.map(function (s) { return { label: fmtDay(s.day), day: s.day, value: s.daily }; });
     if (days <= 120) return pts;
+    // Whole weeks counted back from the last day, so the newest point is a
+    // full week; a leftover part-week at the start is left off the chart.
     var out = [];
-    for (var i = 0; i < pts.length; i += 7) {
+    for (var i = pts.length - 7; i >= 0; i -= 7) {
       var chunk = pts.slice(i, i + 7);
-      out.push({ label: 'Week of ' + chunk[0].label, day: chunk[0].day, value: chunk.reduce(function (s, p) { return s + p.value; }, 0) });
+      out.unshift({ label: 'Week of ' + chunk[0].label, day: chunk[0].day, value: chunk.reduce(function (s, p) { return s + p.value; }, 0) });
     }
     return out;
   }
