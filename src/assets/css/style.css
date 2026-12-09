@@ -1137,3 +1137,25 @@ a.species__card:hover h3 { color: var(--accent-dk); }
   display: block; font-family: var(--display); font-weight: 700; font-size: .75rem;
   letter-spacing: .08em; text-transform: uppercase; color: var(--navy-soft);
 }
+
+/* Homepage welcome: photo + legend on the left, text on the right */
+.welcome {
+  display: grid;
+  grid-template-columns: minmax(12rem, 18rem) 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+.welcome__photo { margin: .4rem 0 0; }
+.welcome__photo img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.welcome__photo figcaption {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: .95rem;
+  line-height: 1.45;
+  margin-top: .75rem;
+}
+.welcome__text > p:first-child { margin-top: 0; }
+@media (max-width: 46rem) {
+  .welcome { grid-template-columns: 1fr; gap: 1.5rem; }
+  .welcome__photo { max-width: 18rem; }
+}
